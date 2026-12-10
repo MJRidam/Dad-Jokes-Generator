@@ -8,7 +8,10 @@
     <body class="bg-gray-900 text-white flex flex-col items-center justify-center">
         <h1 class="text-blue-500 text-6xl p-5 font-bold italic">Jokes Generator</h1>
         <h2 class="text-cyan-500 text-2xl p-5 font-semibold italic">Click the button below to generate a joke:</h2>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded italic" onclick="generateJoke()">Generate Joke</button>
+        <p id="joke" class="text-gray-50 text-xl p-5 font-semibold italic"></p>
+        <button onclick="copyJoke()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+            Copy Joke
+        </button>
     </body>
-    <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded italic" onclick="generateJoke()">Generate Joke</button>
-    <p id="joke" class="text-gray-50 text-xl p-5 font-semibold italic"></p>
 </html>

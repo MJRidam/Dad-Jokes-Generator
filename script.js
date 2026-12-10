@@ -1,5 +1,4 @@
 let jokes = [
-
 `Teacher: Why are you late?
 Student: Because of the sign outside.
 Teacher: What sign?
@@ -536,10 +535,52 @@ Dad: That's not how it works!
 Son: Then why is it called airplane mode?`
 
 ];
+let shuffledJokes = [];
+let lastJoke = "";
 
 function generateJoke() {
-    let random = Math.floor(Math.random() * jokes.length);
+
+    if (shuffledJokes.length === 0) {
+
+        shuffledJokes = [...new Set(jokes)];
+
+        for (let i = shuffledJokes.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+
+            [shuffledJokes[i], shuffledJokes[j]] =
+            [shuffledJokes[j], shuffledJokes[i]];
+        }
+
+        // Prevent repeating the last joke from the previous round
+        if (shuffledJokes.length > 1 &&
+            shuffledJokes[shuffledJokes.length - 1] === lastJoke) {
+
+            let j = Math.floor(Math.random() * (shuffledJokes.length - 1));
+
+            [shuffledJokes[j], shuffledJokes[shuffledJokes.length - 1]] =
+            [shuffledJokes[shuffledJokes.length - 1], shuffledJokes[j]];
+        }
+    }
+
+    let randomJoke = shuffledJokes.pop();
+
+    lastJoke = randomJoke;
 
     document.getElementById("joke").style.whiteSpace = "pre-line";
-    document.getElementById("joke").innerText = jokes[random];
+    document.getElementById("joke").innerText = randomJoke;
+}
+
+function copyJoke() {
+    let joke = document.getElementById("joke").innerText;
+
+    if (joke.trim() === "" || joke === "Click the button to generate a joke!") {
+        alert("Generate a joke first!");
+        return;
+    }
+
+    navigator.clipboard.writeText(joke).then(() => {
+        alert("Joke copied successfully!");
+    }).catch(() => {
+        alert("Unable to copy joke!");
+    });
 }

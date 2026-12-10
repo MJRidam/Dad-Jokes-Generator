@@ -7,4 +7,4 @@
 - This website is a beginner-frendly project.
 - The jokes comes instantly when you press a button.
 - This website has a simple and clean interface and UI.
-- If you want to visit my github profile here is the link:https://github.com/MJRidam
+- If you want to visit my github profile here is the link: https://github.com/MJRidam
