@@ -3,15 +3,19 @@
     <head>
         <title>Jokes Generator</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <script src="script.js"></script>
     </head>
     <body class="bg-gray-900 text-white flex flex-col items-center justify-center">
+        <button id="lightModeBtn" class="fixed bottom-5 right-5 z-50 bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded transition-all duration-150">
+            Light Mode
+        </button>
         <h1 class="text-blue-500 text-6xl p-5 font-bold italic">Jokes Generator</h1>
         <h2 class="text-cyan-500 text-2xl p-5 font-semibold italic">Click the button below to generate a joke:</h2>
         <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded italic" onclick="generateJoke()">Generate Joke</button>
         <p id="joke" class="text-gray-50 text-xl p-5 font-semibold italic"></p>
-        <button onclick="copyJoke()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+        <button id="copyBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
             Copy Joke
         </button>
+        
+        <script src="script.js" defer></script>
     </body>
 </html>

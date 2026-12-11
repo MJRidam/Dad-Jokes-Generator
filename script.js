@@ -551,7 +551,6 @@ function generateJoke() {
             [shuffledJokes[j], shuffledJokes[i]];
         }
 
-        // Prevent repeating the last joke from the previous round
         if (shuffledJokes.length > 1 &&
             shuffledJokes[shuffledJokes.length - 1] === lastJoke) {
 
@@ -570,17 +569,69 @@ function generateJoke() {
     document.getElementById("joke").innerText = randomJoke;
 }
 
-function copyJoke() {
+document.getElementById("copyBtn").addEventListener("click", async function() {
+
     let joke = document.getElementById("joke").innerText;
 
-    if (joke.trim() === "" || joke === "Click the button to generate a joke!") {
+    if (joke.trim() === "") {
         alert("Generate a joke first!");
         return;
     }
 
-    navigator.clipboard.writeText(joke).then(() => {
+    try {
+        await navigator.clipboard.writeText(joke);
         alert("Joke copied successfully!");
-    }).catch(() => {
-        alert("Unable to copy joke!");
-    });
-}
+    } catch (error) {
+        alert("Copy failed! Open your website using Live Server.");
+        console.log(error);
+    }
+
+});
+
+let lightBtn = document.getElementById("lightModeBtn");
+
+lightBtn.style.position = "fixed";
+lightBtn.style.right = "20px";
+lightBtn.style.bottom = "20px";
+lightBtn.style.zIndex = "9999";
+lightBtn.style.transition = "none";
+
+document.addEventListener("mousemove", function(e) {
+
+    let rect = lightBtn.getBoundingClientRect();
+
+    let closestX = Math.max(rect.left, Math.min(e.clientX, rect.right));
+    let closestY = Math.max(rect.top, Math.min(e.clientY, rect.bottom));
+
+    let distance = Math.hypot(
+        e.clientX - closestX,
+        e.clientY - closestY
+    );
+
+    if (distance < 10) {
+
+        let maxX = window.innerWidth - lightBtn.offsetWidth - 20;
+        let maxY = window.innerHeight - lightBtn.offsetHeight - 20;
+
+        let randomX, randomY;
+
+        for (let i = 0; i < 100; i++) {
+            randomX = Math.random() * maxX;
+            randomY = Math.random() * maxY;
+
+            let centerX = randomX + lightBtn.offsetWidth / 2;
+            let centerY = randomY + lightBtn.offsetHeight / 2;
+
+            if (Math.hypot(centerX - e.clientX, centerY - e.clientY) > 250) {
+                break;
+            }
+        }
+
+        lightBtn.style.left = randomX + "px";
+        lightBtn.style.top = randomY + "px";
+
+        lightBtn.style.right = "auto";
+        lightBtn.style.bottom = "auto";
+    }
+
+});
